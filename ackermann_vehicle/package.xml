@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-  <name>gazebo_ackermann_steering_vehicle</name>
+  <name>ackermann_vehicle</name>
   <version>0.0.0</version>
   <description>A ROS 2 package for simulating an Ackermann steering vehicle. Includes robot modeling, control, and Gazebo simulation integration.</description>
   <maintainer email="workabotic@gmail.com">Lucas Mazzetto</maintainer>
@@ -11,7 +11,9 @@
   
   <depend>rclcpp</depend>
   <depend>std_msgs</depend>
-
+  <depend>sensor_msgs</depend>
+  <depend>nav_msgs</depend>
+  
   <exec_depend>joint_state_publisher</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>gazebo_ros</exec_depend>

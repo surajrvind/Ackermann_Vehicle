@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
-project(gazebo_ackermann_steering_vehicle)
+project(ackermann_vehicle)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
@@ -10,6 +10,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(nav_msgs REQUIRED)
 
 include_directories(include)
 
@@ -19,6 +20,12 @@ ament_target_dependencies(vehicle_controller rclcpp std_msgs)
 add_executable(joystick_controller src/joystick_controller.cpp)
 ament_target_dependencies(joystick_controller rclcpp std_msgs sensor_msgs)
 
+add_executable(minimal_reactive_node src/minimal_node.cpp)
+ament_target_dependencies(minimal_reactive_node rclcpp sensor_msgs std_msgs)
+
+add_executable(observation_node src/observation_node.cpp)
+ament_target_dependencies(observation_node rclcpp sensor_msgs std_msgs nav_msgs)
+
 install(
   DIRECTORY launch model config
   DESTINATION share/${PROJECT_NAME}
@@ -27,7 +34,13 @@ install(
 install(TARGETS
   vehicle_controller
   joystick_controller
+  minimal_reactive_node
+  observation_node
   DESTINATION lib/${PROJECT_NAME}
+)
+
+install(DIRECTORY worlds/
+  DESTINATION share/${PROJECT_NAME}/worlds
 )
 
 if(BUILD_TESTING)
