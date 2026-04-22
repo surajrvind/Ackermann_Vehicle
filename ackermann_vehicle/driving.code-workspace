@@ -1,11 +1,12 @@
 {
 	"folders": [
 		{
-			"name": "ackermann_vehicle",
-			"path": "."
+			"name": "ackermann_gym",
+			"path": "../ackermann_gym"
 		},
 		{
-			"path": "../ackermann_gym"
+			"name": "ackermann_vehicle",
+			"path": "."
 		}
 	],
 	"settings": {

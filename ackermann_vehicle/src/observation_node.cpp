@@ -129,8 +129,8 @@ private:
         double goalBearing = goalHeading - yaw_; // Direction from car to goal relative to where the car is facing 
         goalBearing = std::atan2(std::sin(goalBearing), std::cos(goalBearing)); // Normalize to [-pi, pi]
 
-        RCLCPP_INFO(this->get_logger(), "Front : %.2f   Left: %.2f   Right: %.2f   Velocity: %.2f   Steering: %.2f   Displacement: %.2f   Bearing: %.2f", 
-                                        front_distance, left_distance, right_distance, latest_velocity_, latest_steering_, goal_displacement, goalBearing);
+        // RCLCPP_INFO(this->get_logger(), "Front : %.2f   Left: %.2f   Right: %.2f   Velocity: %.2f   Steering: %.2f   Displacement: %.2f   Bearing: %.2f", 
+        //                                 front_distance, left_distance, right_distance, latest_velocity_, latest_steering_, goal_displacement, goalBearing);
 
         std_msgs::msg::Float64MultiArray observation_msg;
         observation_msg.data = {left_distance, front_distance, right_distance, latest_velocity_, latest_steering_, goal_displacement, goalBearing};// You can choose to publish other distances or a combination of them as needed

@@ -149,7 +149,7 @@ def generate_launch_description():
                                               '-z', z,
                                               '-R', roll,
                                               '-P', pitch,
-                                              '-Y', yaw,
+                                              '-Y', '1.571',
                                               '-allow_renaming', 'false'],
                                    output='screen')
 
