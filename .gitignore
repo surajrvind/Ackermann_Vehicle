@@ -1,5 +1,6 @@
 twist_bridge/
 kiss-icp/
+slam_gmapping
 .vscode/
 
 # From package folder 

@@ -19,7 +19,10 @@ public:
         latest_velocity_(0.0),
         latest_steering_(0.0),
         current_x_(0.0),
-        current_y_(0.0)
+        current_y_(0.0),
+        yaw_(0.0),    
+        delta_x(0.0), 
+        delta_y(0.0)  
     {
         goal_x_ = this->declare_parameter<double>("goal_x", 0.0);
         goal_y_ = this->declare_parameter<double>("goal_y", 0.0);
@@ -34,6 +37,8 @@ public:
             "/steering_angle", 10, std::bind(&ObservationNode::steeringCallback, this, std::placeholders::_1));
         odom_sub_ = this->create_subscription<nav_msgs::msg::Odometry>(
             "/odom", 10, std::bind(&ObservationNode::odomCallback, this, std::placeholders::_1));
+        goal_sub_ = this->create_subscription<std_msgs::msg::Float64MultiArray>(
+            "/goal_pose", 10, std::bind(&ObservationNode::goalCallback, this, std::placeholders::_1));
         
         observe_pub_ = this->create_publisher<std_msgs::msg::Float64MultiArray>("/observations", 10);
 
@@ -69,6 +74,21 @@ private:
 
         delta_x = goal_x_ - current_x_;
         delta_y = goal_y_ - current_y_;
+    }
+
+    void goalCallback(const std_msgs::msg::Float64MultiArray::SharedPtr msg) {
+        if (msg->data.size() < 2) {
+            RCLCPP_WARN(this->get_logger(), "Received /goal_pose with fewer than 2 values");
+            return;
+        }
+
+        goal_x_ = msg->data[0];
+        goal_y_ = msg->data[1];
+
+        delta_x = goal_x_ - current_x_;
+        delta_y = goal_y_ - current_y_;
+
+        RCLCPP_INFO(this->get_logger(), "Updated goal to (%.2f, %.2f)", goal_x_, goal_y_);
     }
 
     double minSectorDistance(const sensor_msgs::msg::LaserScan & scan, double angle_min_deg, double angle_max_deg)
@@ -119,6 +139,9 @@ private:
         if  (!latest_scan_) {
             return;  // No scan data yet
         }
+        
+        const double MAX_RANGE = 10.0;
+        auto clamp_inf = [&](double v){ return std::isfinite(v) ? std::min(v, MAX_RANGE) : MAX_RANGE; };
 
         const double front_distance = minSectorDistance(*latest_scan_, -10, 10);
         const double left_distance = minSectorDistance(*latest_scan_, 10, 30);
@@ -133,7 +156,16 @@ private:
         //                                 front_distance, left_distance, right_distance, latest_velocity_, latest_steering_, goal_displacement, goalBearing);
 
         std_msgs::msg::Float64MultiArray observation_msg;
-        observation_msg.data = {left_distance, front_distance, right_distance, latest_velocity_, latest_steering_, goal_displacement, goalBearing};// You can choose to publish other distances or a combination of them as needed
+        observation_msg.data = {
+            clamp_inf(left_distance),
+            clamp_inf(front_distance),
+            clamp_inf(right_distance),
+            latest_velocity_,
+            latest_steering_,
+            std::min(goal_displacement, 20.0),   // cap displacement too
+            goalBearing
+        };
+        // observation_msg.data = {left_distance, front_distance, right_distance, latest_velocity_, latest_steering_, goal_displacement, goalBearing};// You can choose to publish other distances or a combination of them as needed
         observe_pub_->publish(observation_msg);
     }
 
@@ -142,6 +174,7 @@ private:
     rclcpp::Subscription<std_msgs::msg::Float64>::SharedPtr steering_sub_;
     rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odom_sub_;
     rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr observe_pub_;
+    rclcpp::Subscription<std_msgs::msg::Float64MultiArray>::SharedPtr goal_sub_;
     rclcpp::TimerBase::SharedPtr timer_;
 
     sensor_msgs::msg::LaserScan::SharedPtr latest_scan_;

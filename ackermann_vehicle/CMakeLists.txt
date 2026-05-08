@@ -11,6 +11,8 @@ find_package(rclcpp REQUIRED)
 find_package(std_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
 find_package(nav_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
+find_package(tf2_ros REQUIRED)
 
 include_directories(include)
 
@@ -26,6 +28,9 @@ ament_target_dependencies(minimal_reactive_node rclcpp sensor_msgs std_msgs)
 add_executable(observation_node src/observation_node.cpp)
 ament_target_dependencies(observation_node rclcpp sensor_msgs std_msgs nav_msgs)
 
+add_executable(odom_node src/odom_node.cpp)
+ament_target_dependencies(odom_node rclcpp nav_msgs geometry_msgs tf2_ros)
+
 install(
   DIRECTORY launch model config
   DESTINATION share/${PROJECT_NAME}
@@ -36,6 +41,7 @@ install(TARGETS
   joystick_controller
   minimal_reactive_node
   observation_node
+  odom_node
   DESTINATION lib/${PROJECT_NAME}
 )
 

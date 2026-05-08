@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sdf version='1.7'>
+  <model name='maze'>
+    <pose>0 0 0 0 0 0</pose>
+    <static>true</static>
+    <link name="buildings">
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>meshes/maze.obj</uri>
+          </mesh>
+        </geometry>
+        <pose>0 0 .75 0 0 0</pose>
+      </visual>
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>meshes/maze.obj</uri>
+          </mesh>
+        </geometry>
+        <pose>0 0 .75 0 0 0</pose>
+      </collision>
+    </link>
+  </model>
+</sdf>

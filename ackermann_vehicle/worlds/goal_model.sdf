@@ -9,10 +9,8 @@
                     <sphere radius="0.3"/>
                 </geometry>
                 <material>
-                <ambient>0.243 0.89 0 1</ambient>
-                <diffuse>0.243 0.89 0 1</diffuse>
-                <specular>0.1 0.1 0.1 1</specular>
-                <emissive>0 0.2 0 1</emissive>
+                <ambient>0.243 0.89 0 0.5</ambient>
+                <diffuse>0.243 0.89 0 0.5</diffuse>
                 </material>
                     <!-- <color rgba="0.243 0.89 0 0.8"/> -->
             </visual>

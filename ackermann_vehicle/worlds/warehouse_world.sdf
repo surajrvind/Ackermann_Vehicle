@@ -35,9 +35,23 @@
 </plugin>
 
     <!-- Sun -->
-    <include>
+    <!-- <include>
       <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Sun</uri>
-    </include>
+      <cast_shadows>false</cast_shadows>
+    </include> -->
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
 
 <!-- White floor -->
 <model name="white_floor">
@@ -389,5 +403,40 @@
       </link>
     </model>
 
+    <include>
+      <uri>file:///home/suraj/autonomy_ws/src/ackermann_vehicle/worlds/bin.sdf</uri>
+      <name>bin1</name>
+      <pose>12.5 5.65 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/suraj/autonomy_ws/src/ackermann_vehicle/worlds/bin.sdf</uri>
+      <name>bin2</name>
+      <pose>9.6 3.2 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/suraj/autonomy_ws/src/ackermann_vehicle/worlds/bin.sdf</uri>
+      <name>bin3</name>
+      <pose>6.1 1.7 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/suraj/autonomy_ws/src/ackermann_vehicle/worlds/bin.sdf</uri>
+      <name>bin4</name>
+      <pose>3.4 3.4 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/suraj/autonomy_ws/src/ackermann_vehicle/worlds/bin.sdf</uri>
+      <name>bin5</name>
+      <pose>4.0 6.6 0 0 0 0</pose>
+    </include>
+
+    <include>
+      <uri>file:///home/suraj/autonomy_ws/src/ackermann_vehicle/worlds/bin.sdf</uri>
+      <name>bin6</name>
+      <pose>0.8 5.74 0 0 0 0</pose>
+    </include>
   </world>
 </sdf>
