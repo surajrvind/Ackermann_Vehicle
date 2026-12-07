@@ -4,7 +4,7 @@ This is the simulation half of my MEng final year project, training a reinforcem
 
 **Development Stack:** ROS 2 Jazzy · Gazebo Harmonic · Python (Gymnasium, Stable-Baselines3, TensorBoard, Matplotlib) · C++ (rclcpp)
 
-![Final policy demo]((https://github.com/surajrvind/Ackermann_Vehicle/blob/main/assets/Untitled_design.gif?raw=true))
+![Final policy demo](https://github.com/surajrvind/Ackermann_Vehicle/blob/main/assets/Untitled_design.gif?raw=true)
 
 ## How it fits together
 
