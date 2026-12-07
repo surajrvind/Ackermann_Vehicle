@@ -3,11 +3,12 @@
 This is the simulation half of my MEng final year project, training a reinforcement learning agent for a 1/10th scale Ackermann-steering RC car. A PPO agent learns to drive to goal coordinates in Gazebo based on three LiDAR distance bins, its own speed and steering, along with the distance and bearing to the goal. The agent has no access to a gridmap and must learn to avoid obstacles reactively compared to using a traditional routing algorithm. The physical car lives in [MEng-Final-Year-Project---ROS-AGV-Training](https://github.com/surajrvind/MEng-Final-Year-Project---ROS-AGV-Training) and [Hardware-Interface](https://github.com/surajrvind/Hardware-Interface).
 
 **Development Stack:** ROS 2 Jazzy · Gazebo Harmonic · Python (Gymnasium, Stable-Baselines3, TensorBoard, Matplotlib) · C++ (rclcpp)
-[Final policy demo]((https://github.com/surajrvind/Ackermann_Vehicle/blob/main/assets/Untitled_design.gif?raw=true))
+
+![Final policy demo]((https://github.com/surajrvind/Ackermann_Vehicle/blob/main/assets/Untitled_design.gif?raw=true))
 
 ## How it fits together
 
-[How the policy interacts with ROS2/Gazebo](https://github.com/surajrvind/Ackermann_Vehicle/blob/main/assets/PPO_flow_chart.png?raw=true)
+![How the policy interacts with ROS2/Gazebo](https://github.com/surajrvind/Ackermann_Vehicle/blob/main/assets/PPO_flow_chart.png?raw=true)
 
 
 - **`ackermann_vehicle/src/observation_node.cpp`** turns the raw LiDAR scan and odometry into a 7-value observation: the minimum range in three sectors (left 10–30°, front ±10°, right −30 to −10°), current velocity and steering, distance to the goal, and goal bearing relative to the car's heading (normalised to ±π). Ranges are capped at 10 m and goal distance at 20 m. The goal can be changed at runtime on `/goal_pose`.
