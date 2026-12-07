@@ -50,7 +50,7 @@
   <!-- Links -->
 
   <!-- Body Link -->
-  <link name="body_link">
+  <link name="base_link">
     <visual>
       <origin xyz="0.0 0.0 ${body_height/2}" rpy="0.0 0.0 0.0"/>
       <geometry>
@@ -242,7 +242,7 @@
   <!-- Front Left Steering Joint -->
   <joint name="front_left_steering_joint" type="revolute">
     <origin xyz="${wheel_offset} ${wheel_separation/2} -${wheel_radius/2}" rpy="0 0 0"/>
-    <parent link="body_link"/>
+    <parent link="base_link"/>
     <child link="front_left_steering_link"/>
     <axis xyz="0 0 1"/>
     <limit effort="${max_steering_effort}" lower="${-max_steering_angle}" upper="${max_steering_angle}" velocity="${max_steering_angular_velocity}"/>
@@ -262,7 +262,7 @@
   <!-- Front Right Steering Joint -->
   <joint name="front_right_steering_joint" type="revolute">
     <origin xyz="${wheel_offset} ${-wheel_separation/2} -${wheel_radius/2}" rpy="0 0 0"/>
-    <parent link="body_link"/>
+    <parent link="base_link"/>
     <child link="front_right_steering_link"/>
     <axis xyz="0 0 1"/>
     <limit effort="${max_steering_effort}" lower="${-max_steering_angle}" upper="${max_steering_angle}" velocity="${max_steering_angular_velocity}"/>
@@ -282,7 +282,7 @@
   <!-- Rear Left Wheel Joint -->
   <joint name="rear_left_wheel_joint" type="continuous">
     <origin xyz="-${wheel_offset} ${wheel_separation/2} -${wheel_radius/2}" rpy="0 0 0"/>
-    <parent link="body_link"/>
+    <parent link="base_link"/>
     <child link="rear_left_wheel_link"/>
     <axis xyz="0 1 0"/>
     <limit effort="${max_effort}" velocity="${max_wheel_angular_velocity}"/>
@@ -292,7 +292,7 @@
   <!-- Rear Right Wheel Joint -->
   <joint name="rear_right_wheel_joint" type="continuous">
     <origin xyz="-${wheel_offset} ${-wheel_separation/2} -${wheel_radius/2}" rpy="0 0 0"/>
-    <parent link="body_link"/>
+    <parent link="base_link"/>
     <child link="rear_right_wheel_link"/>
     <axis xyz="0 1 0"/>
     <limit effort="${max_effort}" velocity="${max_wheel_angular_velocity}"/>
@@ -301,13 +301,13 @@
 
   <!-- LiDAR Joint -->
   <joint name="laser_joint" type="fixed">
-    <parent link="body_link"/>
+    <parent link="base_link"/>
     <child link="laser_frame"/>
     <origin xyz="0.0975 0 0.264" rpy="0 0 0"/>
   </joint>
 
   <!-- Gazebo Parameters -->
-  <gazebo reference="body_link">
+  <gazebo reference="base_link">
     <mu1>0.0001</mu1>
     <mu2>0.0001</mu2>
   </gazebo>
@@ -341,8 +341,8 @@
       <lidar>
         <scan>
           <horizontal>
-            <samples>180</samples>
-            <min_angle>-3/14</min_angle>
+            <samples>360</samples>
+            <min_angle>-3.14</min_angle>
             <max_angle>3.14</max_angle>
           </horizontal>
         </scan>
@@ -429,7 +429,8 @@
 
     <plugin filename="ignition-gazebo-odometry-publisher-system" name="ignition::gazebo::systems::OdometryPublisher">
       <odom_frame>odom</odom_frame>
-      <robot_base_frame>body_link</robot_base_frame>
+      <!-- <publish_odom_tf>true</publish_odom_tf> -->
+      <robot_base_frame>base_link</robot_base_frame>
       <odom_publish_frequency>50</odom_publish_frequency>
       <odom_topic>/model/ackermann_steering_vehicle/odometry</odom_topic>
       <dimensions>2</dimensions>

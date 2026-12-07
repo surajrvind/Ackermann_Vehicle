@@ -2,11 +2,13 @@ from stable_baselines3 import PPO
 from stable_baselines3.common.env_checker import check_env
 from stable_baselines3.common.callbacks import BaseCallback, CheckpointCallback, CallbackList
 from stable_baselines3.common.monitor import Monitor
-
+print("0")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 import matplotlib.image as mpimg
+print("1")
 import numpy as np
+print("2")
 import os
 
 from ackermann_env import DrivingEnv

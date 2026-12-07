@@ -25,7 +25,7 @@ private:
         geometry_msgs::msg::TransformStamped t;
         t.header.stamp = msg->header.stamp;
         t.header.frame_id = "odom";
-        t.child_frame_id = "body_link";
+        t.child_frame_id = "base_link";
 
         t.transform.translation.x = msg->pose.pose.position.x;
         t.transform.translation.y = msg->pose.pose.position.y;

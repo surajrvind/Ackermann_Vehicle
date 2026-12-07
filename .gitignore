@@ -1,6 +1,7 @@
 twist_bridge/
 kiss-icp/
 slam_gmapping
+rf2o_laser_odometry
 .vscode/
 
 # From package folder 
